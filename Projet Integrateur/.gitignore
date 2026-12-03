@@ -1,0 +1,26 @@
+# Environnement et secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Données générées
+data/processed/
+data/embeddings/
+
+# Modèles
+*.safetensors
+*.bin
+*.gguf
+
+# Logs
+*.log

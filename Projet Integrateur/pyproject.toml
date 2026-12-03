@@ -1,0 +1,30 @@
+[project]
+name = "projet-integrateur"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.6",
+    "langchain>=1.5.2",
+    "langchain-core>=1.8.5",
+    "langchain-ollama>=1.2.0",
+    "llama-index-core>=0.12.52.post1",
+    "llama-index-readers-file>=0.4.8",
+    "numpy>=2.4.6",
+    "ollama>=0.6.3",
+    "pandas>=3.1.1",
+    "pdfplumber>=0.11.11",
+    "pgvector>=0.5.1",
+    "pillow>=13.0.0",
+    "psycopg[binary]>=3.3.9",
+    "pymupdf>=1.26",
+    "python-dotenv>=1.2.4",
+    "sentence-transformers>=6.3.0",
+    "streamlit>=1.68.0",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+    "transformers>=5.24.1",
+]
+
