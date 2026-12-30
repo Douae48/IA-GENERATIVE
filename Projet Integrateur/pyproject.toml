@@ -27,6 +27,7 @@ dependencies = [
     "python-dotenv>=1.2.4",
     "python-telegram-bot>=22.8",
     "qdrant-client>=1.21.0",
+    "scikit-learn>=1.9.1",
     "sentence-transformers>=6.3.0",
     "streamlit>=1.68.0",
     "torch>=2.15.0",

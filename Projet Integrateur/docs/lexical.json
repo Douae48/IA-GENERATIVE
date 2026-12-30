@@ -1,0 +1,17 @@
+{
+  "queries": 30,
+  "recall": 1.0,
+  "median_search_seconds": 0.013270249999550288,
+  "tfidf": {
+    "nDCG@5": 1.0,
+    "MRR@10": 1.0
+  },
+  "initial": {
+    "nDCG@5": 1.0,
+    "MRR@10": 1.0
+  },
+  "adapted": {
+    "nDCG@5": 1.0,
+    "MRR@10": 1.0
+  }
+}
