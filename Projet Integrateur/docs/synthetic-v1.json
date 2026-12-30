@@ -1,0 +1,18 @@
+{
+  "base": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "pilot": false,
+  "pairs": 900,
+  "questions_test": 30,
+  "original_order": {
+    "nDCG@5": 0.2683253176393551,
+    "MRR@10": 0.2452910052910053
+  },
+  "initial": {
+    "nDCG@5": 1.0,
+    "MRR@10": 1.0
+  },
+  "adapted": {
+    "nDCG@5": 1.0,
+    "MRR@10": 1.0
+  }
+}

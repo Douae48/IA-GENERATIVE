@@ -1,0 +1,77 @@
+# MAINTiDOC — mise en service et soutenance
+
+## Architecture
+
+Streamlit et Telegram utilisent les mêmes endpoints FastAPI. Le serveur associe une clé individuelle au rôle documentaire. Le rôle tech peut consulter le service de maintenance. La clé identifie également le propriétaire des brouillons, sa rotation change donc cette identité. Ne pas partager les clés. Le bot refuse les groupes et les comptes non associés.
+
+Le chemin documentaire passe par PyMuPDF, Qdrant local, la fusion de rangs, le reranker puis Ollama. Le modèle ne possède aucun outil d’écriture. Les interactions de maintenance passent par un graphe LangGraph séparé, à transitions déterministes. Le serveur MCP de simulation communique par stdio et SQLite conserve l’état entre processus. L’historique est fictif pour P-001 et M-002.
+
+| Action | Transition |
+|---|---|
+| history ou tickets | validation du rôle → outil MCP de lecture → fin |
+| draft | validation → enregistrement pending → arrêt et affichage |
+| cancel | propriétaire → cancelled → fin |
+| approve | propriétaire et délai de 15 minutes → approved → create_ticket → open |
+
+L’identifiant aléatoire du brouillon ne suffit pas à créer un ticket. Le serveur MCP vérifie le propriétaire, le statut et les trois champs exacts en transaction. La répétition d’une approbation restitue le même ticket. Les clés sont limitées à 20 requêtes par minute par processus. Déployer un seul serveur local. Protéger SQLite et les index au niveau du système de fichiers. Les textes des tickets sont persistants. Ne jamais utiliser de données sensibles pour la démo.
+
+## Reproduire la démonstration
+
+Depuis le dossier Projet Integrateur, avec Python 3.11 et uv. Les modèles et fichiers générés restent locaux. Les destinations d’entraînement et d’indexation doivent être nouvelles. Le téléchargement des poids demande plusieurs Go.
+
+~~~powershell
+uv sync --frozen
+.venv/Scripts/python.exe -m src.demo
+.venv/Scripts/python.exe -m src.tune data/processed/demo/pairs.jsonl data/processed/synthetic-v1
+$env:INDEX_VERSION='demo1'
+.venv/Scripts/python.exe -m src.maintidoc data/processed/demo/catalog.json
+.venv/Scripts/python.exe -m src.evaluate
+.venv/Scripts/python.exe -m unittest discover -s tests -v
+~~~
+
+Ne pas exécuter l’évaluation pendant que l’API utilise le même index. Le rapport de récupération est écrit dans data/processed/demo/retrieval.json. Pour exploiter le modèle adapté, définir RERANKER à data/processed/synthetic-v1 avant le lancement. Par défaut le modèle initial est conservé.
+
+### Services Docker
+
+~~~powershell
+$secret = [guid]::NewGuid().ToString()
+$env:MAINTIDOC_KEYS = (@{$secret='tech'} | ConvertTo-Json -Compress)
+$secret
+docker compose -f compose.maintidoc.yml up -d ollama
+docker compose -f compose.maintidoc.yml exec ollama ollama pull qwen2.5:3b
+docker compose -f compose.maintidoc.yml exec ollama ollama pull qwen2.5vl:7b
+docker compose -f compose.maintidoc.yml up -d --build api web
+~~~
+
+Ouvrir http://127.0.0.1:8501 et saisir la clé. API interactive locale sur http://127.0.0.1:8000/docs. Si Ollama occupe déjà le port 11434, retirer la publication de ce port dans Compose. Le volume data contient le catalogue et l’index préparés sur l’hôte.
+
+### Telegram facultatif pour la démo locale
+
+Configurer TELEGRAM_TOKEN dans un environnement privé avec un jeton BotFather et TELEGRAM_KEYS avec un objet JSON associant chaque identifiant Telegram numérique sous forme de chaîne à sa clé individuelle déjà déclarée dans MAINTIDOC_KEYS. Ne jamais committer ces valeurs ni les transmettre dans le chat. Les photos et messages transitent par Telegram. N’utiliser que des exemples autorisés.
+
+~~~powershell
+docker compose -f compose.maintidoc.yml --profile telegram up -d --build bot
+~~~
+
+## Déroulé de soutenance
+
+1. Montrer le catalogue et les deux familles fictives. Demander « Dans quelle zone se trouve P-001 ? » et vérifier la page 1 de P-001.pdf.
+2. Envoyer une photo avec la légende /analyze Quel matériel est visible ? Montrer une clarification si les repères sont insuffisants.
+3. Consulter /history P-001 puis /tickets P-001.
+4. Envoyer /create_ticket P-001 | Observation | Repère à vérifier. Contrôler que le brouillon reste absent des tickets ouverts.
+5. Utiliser /cancel suivi de la référence. Recréer le brouillon puis utiliser /approve suivi de sa référence deux fois. Montrer le ticket unique avec /tickets P-001. Ces actions sont également disponibles sur le Web.
+6. Présenter les limites de l’évaluation. Le système ne commande aucune machine et ne garantit aucun diagnostic.
+
+## Rapport expérimental
+
+Les 30 PDF générés représentent 15 pompes et 15 moteurs fictifs. La règle de contrôle vérifie l’unicité du code attendu dans chaque liste. Les 20 premiers équipements servent à adapter le classifieur et les 10 autres au test. Il y a 600 paires d’entraînement et 300 de test, avec 30 questions de test et 10 candidats chacune. Aucune validation humaine de ce corpus n’est revendiquée.
+
+| Classement sur listes synthétiques | nDCG@5 | MRR@10 |
+|---|---:|---:|
+| Ordre des identifiants | 0,2683 | 0,2453 |
+| mMARCO initial | 1,0000 | 1,0000 |
+| Classifieur adapté | 1,0000 | 1,0000 |
+
+Le jeu est trop facile pour départager les modèles. L’ordre des identifiants ne mesure pas la fusion Qdrant. Résultats bruts dans synthetic-v1.json. Le pilote Grundfos est décrit dans MAINTIDOC.md. La validation finale nécessite des annotations métier, des questions non triviales et des photos réelles autorisées.
+
+Huit tests automatisés réussis. La matrice de sécurité répète cinq contrôles sur 30 identifiants en 2,39 secondes lors du premier essai local. Elle couvre les instructions hostiles dans une description, le propriétaire, le contenu modifié, l’approbation et la répétition. Ce sont 150 contrôles de tickets, pas 150 dialogues multimodaux indépendants. Le test MCP en sous-processus a créé puis relu un ticket simulé. Les performances en charge, la fidélité des réponses générées et le parcours Telegram réel restent à mesurer.

@@ -1,3 +1,9 @@
+﻿# MAINTiDOC — Projet intégrateur
+
+[Installation et étapes 1–2](docs/MAINTIDOC.md) · [Workflow, Telegram, évaluation et démonstration](docs/INTEGRATION.md)
+
+L’application intégrée utilise maintidoc_ui.py et src.maintidoc. Les instructions ci-dessous concernent le prototype initial.
+
 # MAINTiDOC — Partie I
 Copier src/ et app.py dans le projet existant après sauvegarde. Garder .env, uv.lock, docker-compose.yml et data/. Ne pas supprimer le volume Docker.
 

@@ -1,0 +1,36 @@
+services:
+  api:
+    build: .
+    environment:
+      MAINTIDOC_KEYS: ${MAINTIDOC_KEYS:?Configurer MAINTIDOC_KEYS}
+      OLLAMA_HOST: http://ollama:11434
+      INDEX_VERSION: ${INDEX_VERSION:-demo1}
+      RERANKER: ${RERANKER:-cross-encoder/mmarco-mMiniLMv2-L12-H384-v1}
+    volumes:
+      - ./data:/app/data
+      - models:/root/.cache/huggingface
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: [ollama]
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["127.0.0.1:11434:11434"]
+    volumes: ["ollama:/root/.ollama"]
+  web:
+    build: .
+    command: streamlit run maintidoc_ui.py --server.address=0.0.0.0
+    environment:
+      API_URL: http://api:8000
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on: [api]
+  bot:
+    profiles: [telegram]
+    build: .
+    command: python -m src.bot
+    environment:
+      TELEGRAM_KEYS: ${TELEGRAM_KEYS:-}
+      TELEGRAM_TOKEN: ${TELEGRAM_TOKEN:-}
+      API_URL: http://api:8000
+    depends_on: [api]
+volumes:
+  models:
+  ollama:
