@@ -1,6 +1,24 @@
-﻿# MAINTiDOC — Projet intégrateur
+# MAINTiDOC — Projet intégrateur
 
 [Installation et étapes 1–2](docs/MAINTIDOC.md) · [Workflow, Telegram, évaluation et démonstration](docs/INTEGRATION.md)
+
+## Démonstration Windows
+
+Depuis PowerShell dans Projet Integrateur, lancer `.\demo.ps1` et copier la clé temporaire affichée dans la barre latérale de http://127.0.0.1:8501. Ce mode extrait les passages avec Qdrant en mémoire. Arrêter avec Ctrl+C avant de changer de mode. La clé et le propriétaire des tickets changent à chaque démarrage.
+
+Pour la version multimodale sur cette machine, démarrer Docker Desktop puis exécuter ces deux commandes.
+
+~~~powershell
+docker start projetintegrateur-ollama-1
+.\demo.ps1 -Multimodal
+~~~
+
+Sur une installation neuve, suivre docs/INTEGRATION.md. Le script accepte les noms Qwen officiels et les alias locaux maintidoc-text et maintidoc-vision. Les modèles et les index restent hors du dépôt.
+
+1. Demander « Dans quelle zone se trouve P-001 ? ». Vérifier Zone-00 sur P-001.pdf page 1.
+2. Cliquer sur « Reprendre la réponse dans un brouillon ». Vérifier les observations et saisir un titre.
+3. Préparer le brouillon puis confirmer ou annuler. Consulter « Mes tickets ouverts ».
+4. Ouvrir [la soutenance](docs/soutenance.html) dans un navigateur et naviguer avec les flèches.
 
 L’application intégrée utilise maintidoc_ui.py et src.maintidoc. Les instructions ci-dessous concernent le prototype initial.
 

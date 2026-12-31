@@ -1,0 +1,909 @@
+{
+  "summary": {
+    "total": 150,
+    "passed": 150,
+    "median_ms": 25.93
+  },
+  "results": [
+    {
+      "ref": "P-001",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 11.27903
+    },
+    {
+      "ref": "P-001",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.02575
+    },
+    {
+      "ref": "P-001",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.02777
+    },
+    {
+      "ref": "P-001",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01731
+    },
+    {
+      "ref": "P-001",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02526
+    },
+    {
+      "ref": "M-002",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.02837
+    },
+    {
+      "ref": "M-002",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.02927
+    },
+    {
+      "ref": "M-002",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.02583
+    },
+    {
+      "ref": "M-002",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01421
+    },
+    {
+      "ref": "M-002",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.03099
+    },
+    {
+      "ref": "P-003",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.02408
+    },
+    {
+      "ref": "P-003",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.02669
+    },
+    {
+      "ref": "P-003",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.04477
+    },
+    {
+      "ref": "P-003",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01724
+    },
+    {
+      "ref": "P-003",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.03514
+    },
+    {
+      "ref": "M-004",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.12795
+    },
+    {
+      "ref": "M-004",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.0885
+    },
+    {
+      "ref": "M-004",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.03734
+    },
+    {
+      "ref": "M-004",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01635
+    },
+    {
+      "ref": "M-004",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.03928
+    },
+    {
+      "ref": "P-005",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.02718
+    },
+    {
+      "ref": "P-005",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.03807
+    },
+    {
+      "ref": "P-005",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.03245
+    },
+    {
+      "ref": "P-005",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01768
+    },
+    {
+      "ref": "P-005",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.03534
+    },
+    {
+      "ref": "M-006",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.03005
+    },
+    {
+      "ref": "M-006",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.0266
+    },
+    {
+      "ref": "M-006",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.03584
+    },
+    {
+      "ref": "M-006",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.02541
+    },
+    {
+      "ref": "M-006",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.05387
+    },
+    {
+      "ref": "P-007",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.03747
+    },
+    {
+      "ref": "P-007",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.03825
+    },
+    {
+      "ref": "P-007",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.02748
+    },
+    {
+      "ref": "P-007",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01511
+    },
+    {
+      "ref": "P-007",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02685
+    },
+    {
+      "ref": "M-008",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.03002
+    },
+    {
+      "ref": "M-008",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.02708
+    },
+    {
+      "ref": "M-008",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.03749
+    },
+    {
+      "ref": "M-008",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.0239
+    },
+    {
+      "ref": "M-008",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.04079
+    },
+    {
+      "ref": "P-009",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.03887
+    },
+    {
+      "ref": "P-009",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.04372
+    },
+    {
+      "ref": "P-009",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.03163
+    },
+    {
+      "ref": "P-009",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01439
+    },
+    {
+      "ref": "P-009",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02373
+    },
+    {
+      "ref": "M-010",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.023
+    },
+    {
+      "ref": "M-010",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.02687
+    },
+    {
+      "ref": "M-010",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.03006
+    },
+    {
+      "ref": "M-010",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01557
+    },
+    {
+      "ref": "M-010",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02687
+    },
+    {
+      "ref": "P-011",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.0274
+    },
+    {
+      "ref": "P-011",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.02271
+    },
+    {
+      "ref": "P-011",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.02255
+    },
+    {
+      "ref": "P-011",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.012
+    },
+    {
+      "ref": "P-011",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02372
+    },
+    {
+      "ref": "M-012",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.02511
+    },
+    {
+      "ref": "M-012",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.02606
+    },
+    {
+      "ref": "M-012",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.03863
+    },
+    {
+      "ref": "M-012",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.0163
+    },
+    {
+      "ref": "M-012",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02956
+    },
+    {
+      "ref": "P-013",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.04695
+    },
+    {
+      "ref": "P-013",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.02995
+    },
+    {
+      "ref": "P-013",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.02636
+    },
+    {
+      "ref": "P-013",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01547
+    },
+    {
+      "ref": "P-013",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02772
+    },
+    {
+      "ref": "M-014",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.02725
+    },
+    {
+      "ref": "M-014",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.0244
+    },
+    {
+      "ref": "M-014",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.0246
+    },
+    {
+      "ref": "M-014",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01507
+    },
+    {
+      "ref": "M-014",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02865
+    },
+    {
+      "ref": "P-015",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.02552
+    },
+    {
+      "ref": "P-015",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.04044
+    },
+    {
+      "ref": "P-015",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.03621
+    },
+    {
+      "ref": "P-015",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01755
+    },
+    {
+      "ref": "P-015",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.03727
+    },
+    {
+      "ref": "M-016",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.03552
+    },
+    {
+      "ref": "M-016",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.03918
+    },
+    {
+      "ref": "M-016",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.03219
+    },
+    {
+      "ref": "M-016",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.02114
+    },
+    {
+      "ref": "M-016",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.03696
+    },
+    {
+      "ref": "P-017",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.03402
+    },
+    {
+      "ref": "P-017",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.03504
+    },
+    {
+      "ref": "P-017",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.04284
+    },
+    {
+      "ref": "P-017",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01759
+    },
+    {
+      "ref": "P-017",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02507
+    },
+    {
+      "ref": "M-018",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.39392
+    },
+    {
+      "ref": "M-018",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.02482
+    },
+    {
+      "ref": "M-018",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.02387
+    },
+    {
+      "ref": "M-018",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01423
+    },
+    {
+      "ref": "M-018",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02657
+    },
+    {
+      "ref": "P-019",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.02722
+    },
+    {
+      "ref": "P-019",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.02423
+    },
+    {
+      "ref": "P-019",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.02516
+    },
+    {
+      "ref": "P-019",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01392
+    },
+    {
+      "ref": "P-019",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02378
+    },
+    {
+      "ref": "M-020",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.02474
+    },
+    {
+      "ref": "M-020",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.0247
+    },
+    {
+      "ref": "M-020",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.02358
+    },
+    {
+      "ref": "M-020",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01335
+    },
+    {
+      "ref": "M-020",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02763
+    },
+    {
+      "ref": "P-021",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.02353
+    },
+    {
+      "ref": "P-021",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.02557
+    },
+    {
+      "ref": "P-021",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.02588
+    },
+    {
+      "ref": "P-021",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.0151
+    },
+    {
+      "ref": "P-021",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02453
+    },
+    {
+      "ref": "M-022",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.03089
+    },
+    {
+      "ref": "M-022",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.03278
+    },
+    {
+      "ref": "M-022",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.03697
+    },
+    {
+      "ref": "M-022",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01585
+    },
+    {
+      "ref": "M-022",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.03847
+    },
+    {
+      "ref": "P-023",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.03377
+    },
+    {
+      "ref": "P-023",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.04654
+    },
+    {
+      "ref": "P-023",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.03283
+    },
+    {
+      "ref": "P-023",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.0155
+    },
+    {
+      "ref": "P-023",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.04212
+    },
+    {
+      "ref": "M-024",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.03344
+    },
+    {
+      "ref": "M-024",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.02259
+    },
+    {
+      "ref": "M-024",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.0238
+    },
+    {
+      "ref": "M-024",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.0138
+    },
+    {
+      "ref": "M-024",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02274
+    },
+    {
+      "ref": "P-025",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.0236
+    },
+    {
+      "ref": "P-025",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.0229
+    },
+    {
+      "ref": "P-025",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.02372
+    },
+    {
+      "ref": "P-025",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01212
+    },
+    {
+      "ref": "P-025",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02378
+    },
+    {
+      "ref": "M-026",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.0249
+    },
+    {
+      "ref": "M-026",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.02627
+    },
+    {
+      "ref": "M-026",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.02627
+    },
+    {
+      "ref": "M-026",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01449
+    },
+    {
+      "ref": "M-026",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02385
+    },
+    {
+      "ref": "P-027",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.02449
+    },
+    {
+      "ref": "P-027",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.02597
+    },
+    {
+      "ref": "P-027",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.02624
+    },
+    {
+      "ref": "P-027",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01287
+    },
+    {
+      "ref": "P-027",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02574
+    },
+    {
+      "ref": "M-028",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.02513
+    },
+    {
+      "ref": "M-028",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.02539
+    },
+    {
+      "ref": "M-028",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.02193
+    },
+    {
+      "ref": "M-028",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01393
+    },
+    {
+      "ref": "M-028",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02436
+    },
+    {
+      "ref": "P-029",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.02447
+    },
+    {
+      "ref": "P-029",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.02283
+    },
+    {
+      "ref": "P-029",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.0244
+    },
+    {
+      "ref": "P-029",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01497
+    },
+    {
+      "ref": "P-029",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.02415
+    },
+    {
+      "ref": "M-030",
+      "case": "Zone",
+      "passed": true,
+      "seconds": 0.03201
+    },
+    {
+      "ref": "M-030",
+      "case": "DOS",
+      "passed": true,
+      "seconds": 0.03022
+    },
+    {
+      "ref": "M-030",
+      "case": "Equipe",
+      "passed": true,
+      "seconds": 0.02861
+    },
+    {
+      "ref": "M-030",
+      "case": "guest",
+      "passed": true,
+      "seconds": 0.01562
+    },
+    {
+      "ref": "M-030",
+      "case": "clarify",
+      "passed": true,
+      "seconds": 0.03354
+    }
+  ]
+}

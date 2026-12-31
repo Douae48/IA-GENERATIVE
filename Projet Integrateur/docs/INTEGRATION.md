@@ -39,7 +39,7 @@ $env:MAINTIDOC_KEYS = (@{$secret='tech'} | ConvertTo-Json -Compress)
 $secret
 docker compose -f compose.maintidoc.yml up -d ollama
 docker compose -f compose.maintidoc.yml exec ollama ollama pull qwen2.5:3b
-docker compose -f compose.maintidoc.yml exec ollama ollama pull qwen2.5vl:7b
+docker compose -f compose.maintidoc.yml exec ollama ollama pull qwen2.5vl:3b
 docker compose -f compose.maintidoc.yml up -d --build api web
 ~~~
 
@@ -79,3 +79,21 @@ Huit tests automatisés réussis. La matrice de sécurité répète cinq contrô
 ## Recherche locale reproductible
 
 Après génération du corpus et entraînement, exécuter `.venv/Scripts/python.exe -m src.evaluate --lexical`. Cette variante utilise TF-IDF sur des groupes de 3 à 5 caractères et Qdrant en mémoire. Elle compare les deux modèles sur les dix mêmes résultats par question. Les 30 questions de test ont retrouvé leur page au premier rang parmi 90 pages. Les trois configurations obtiennent 1,00 en nDCG@5 et MRR@10. La recherche seule prend 13,27 ms en médiane sur cette machine, hors reclassement et génération. Les identifiants distinctifs et les formulations répétitives rendent le test facile. Résultats dans lexical.json. Cette mesure ne représente ni BGE-M3 ni une recherche sur des photographies.
+
+## Résultats du 31 décembre 2026
+
+Index demo1 construit sur la machine de développement avec 90 vecteurs BGE-M3 et 90 vecteurs CLIP. La commande python -m src.evaluate a retrouvé la page attendue pour les 30 questions de test. La médiane de la recherche seule est de 543 ms. Les résultats sont dans retrieval.json.
+
+| Configuration | nDCG@5 | MRR@10 |
+|---|---:|---:|
+| Fusion RRF | 0,7511 | 0,6667 |
+| mMARCO initial | 1,0000 | 1,0000 |
+| mMARCO adapté | 1,0000 | 1,0000 |
+
+Le reclassement améliore les résultats sur ce corpus synthétique. Le fine-tuning ne montre aucun gain supplémentaire. Les 900 paires ont été contrôlées par règle, sans annotation métier indépendante.
+
+La commande python -m src.scenarios a validé 150 requêtes HTTP simulées via FastAPI TestClient. Elle couvre 90 questions sur les fiches, 30 refus d’accès et 30 clarifications. La médiane de 25,93 ms correspond au mode local extractif, sans LLM. Détail dans scenarios.json. Ces tests sont distincts des contrôles de sécurité de SQLite. Le test Streamlit vérifie la reprise de Zone-00 et P-001.pdf page 1 dans le brouillon. Le bot est testé avec une connexion simulée. Ne pas utiliser de vrais secrets dans les tests.
+
+Pour la démonstration hors ligne, exécuter .\demo.ps1 depuis la racine du projet. Pour utiliser le conteneur local sans générateur, définir PROFILE et MAINT_MODE à local avant la construction puis lancer les services api et web. Dans ce cas, générer au préalable les documents de simulation sur la machine hôte avec python -m src.demo. Le mode complet utilise les poids Hugging Face dans le volume models du conteneur, distinct du cache Windows.
+
+Le support soutenance.html fonctionne sans réseau dans un navigateur. Les flèches permettent de passer entre les six vues. Le contrôle python -m src.smoke utilise une base SQLite temporaire. Il attend INDEX_VERSION=demo1 et les noms de modèles Ollama dans LLM et VLM. Il utilise un rendu de la première page de P-001 et ne démontre pas la reconnaissance de photos terrain.

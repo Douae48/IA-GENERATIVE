@@ -1,23 +1,36 @@
-﻿import os
+import os
 API = os.getenv('API_URL', 'http://127.0.0.1:8000')
 import base64
 import httpx
 import streamlit as st
 
+st.set_page_config(page_title="MAINTiDOC", page_icon="🔧")
 st.title("MAINTiDOC")
-key = st.sidebar.text_input("Clé d’accès", type="password")
+local = os.getenv("MAINT_MODE") == "local"
+st.caption("Simulation locale · Extraits vérifiables sans génération" if local else "Recherche multimodale · Vérifiez les références avant toute intervention.")
+def reset_user():
+    for field in ("draft", "last_answer", "observations", "equipment", "ticket_title"):
+        st.session_state.pop(field,None)
+key = st.sidebar.text_input("Clé d’accès", type="password", on_change=reset_user)
 with st.form("assistant"):
     query = st.text_area("Question sur un équipement")
-    photo = st.file_uploader("Photo facultative", type=["jpg","jpeg","png"])
+    photo = None if local else st.file_uploader("Photo facultative", type=["jpg","jpeg","png"])
     submit = st.form_submit_button("Consulter les manuels")
 if submit and query.strip():
     try:
         with st.spinner("Recherche documentaire…"):
-            response = httpx.post(API+"/ask", timeout=300,
+            response = httpx.post(API+"/ask", timeout=900,
                 headers={"Authorization":"Bearer "+key},
                 json={"question":query,"photo":base64.b64encode(photo.getvalue()).decode() if photo else None})
             response.raise_for_status()
         result = response.json()
+        st.session_state.last_answer = result
+    except httpx.HTTPError as error:
+        st.session_state.pop("last_answer",None)
+        st.error(f"Vérifiez la clé et le serveur local. {error}")
+
+if "last_answer" in st.session_state:
+        result = st.session_state.last_answer
         st.text(result["answer"])
         for field in ("uncertainty", "clarification"):
             if result[field]:
@@ -25,13 +38,17 @@ if submit and query.strip():
         for c in result["citations"]:
             with st.expander(f"{c['document']} · {c['version']} · p. {c['page']}"):
                 st.text(c["excerpt"])
-    except httpx.HTTPError as error:
-        st.error(f"Vérifiez la clé et le serveur local. {error}")
+        if result["citations"] and st.button("Reprendre la réponse dans un brouillon"):
+            c = result["citations"][0]
+            st.session_state.observations = (result["answer"] + "\nSource : " + c["document"] + ", p. " + str(c["page"]))[:1200]
+            if c["version"] == "demo-1":
+                st.session_state.equipment = c["document"].removesuffix(".pdf")
 
 
 st.divider()
 st.subheader("Suivi des interventions")
-equipment = st.text_input("Identifiant du matériel", "P-001")
+st.session_state.setdefault("equipment", "P-001")
+equipment = st.text_input("Identifiant du matériel",key="equipment")
 
 
 def operation(**payload):
@@ -52,8 +69,8 @@ for action, label in [("history","Historique"),("tickets","Mes tickets ouverts")
             st.json(data["items"])
 
 with st.form("draft"):
-    title = st.text_input("Titre")
-    description = st.text_area("Observations")
+    title = st.text_input("Titre",key="ticket_title")
+    description = st.text_area("Observations",key="observations")
     if st.form_submit_button("Préparer un brouillon"):
         st.session_state.draft = operation(action="draft",equipment_id=equipment,
                                            title=title,description=description)
