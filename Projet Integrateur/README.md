@@ -16,9 +16,10 @@ docker start projetintegrateur-ollama-1
 Sur une installation neuve, suivre docs/INTEGRATION.md. Le script accepte les noms Qwen officiels et les alias locaux maintidoc-text et maintidoc-vision. Les modèles et les index restent hors du dépôt.
 
 1. Demander « Dans quelle zone se trouve P-001 ? ». Vérifier Zone-00 sur P-001.pdf page 1.
-2. Cliquer sur « Reprendre la réponse dans un brouillon ». Vérifier les observations et saisir un titre.
-3. Préparer le brouillon puis confirmer ou annuler. Consulter « Mes tickets ouverts ».
-4. Ouvrir [la soutenance](docs/soutenance.html) dans un navigateur et naviguer avec les flèches.
+2. En mode multimodal, joindre [la fiche P-001](docs/P-001-demo.png) et poser la même question. Le premier appel peut prendre plusieurs minutes sur CPU.
+3. Cliquer sur « Reprendre la réponse dans un brouillon ». Vérifier les observations et saisir un titre.
+4. Préparer le brouillon puis confirmer ou annuler. Consulter « Mes tickets ouverts ».
+5. Ouvrir [la soutenance](docs/soutenance.html) dans un navigateur et naviguer avec les flèches.
 
 L’application intégrée utilise maintidoc_ui.py et src.maintidoc. Les instructions ci-dessous concernent le prototype initial.
 

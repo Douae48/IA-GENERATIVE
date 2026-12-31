@@ -97,3 +97,17 @@ La commande python -m src.scenarios a validé 150 requêtes HTTP simulées via F
 Pour la démonstration hors ligne, exécuter .\demo.ps1 depuis la racine du projet. Pour utiliser le conteneur local sans générateur, définir PROFILE et MAINT_MODE à local avant la construction puis lancer les services api et web. Dans ce cas, générer au préalable les documents de simulation sur la machine hôte avec python -m src.demo. Le mode complet utilise les poids Hugging Face dans le volume models du conteneur, distinct du cache Windows.
 
 Le support soutenance.html fonctionne sans réseau dans un navigateur. Les flèches permettent de passer entre les six vues. Le contrôle python -m src.smoke utilise une base SQLite temporaire. Il attend INDEX_VERSION=demo1 et les noms de modèles Ollama dans LLM et VLM. Il utilise un rendu de la première page de P-001 et ne démontre pas la reconnaissance de photos terrain.
+
+## Parcours intégré vérifié sur CPU
+
+Les fichiers de poids Qwen2.5 3B et Qwen2.5-VL 3B ont été vérifiés puis enregistrés localement dans Ollama sous les alias maintidoc-text et maintidoc-vision après interruption du téléchargement des métadonnées. Le lanceur multimodal détecte ces alias. Le test a utilisé LOW_MEMORY=1, quatre fils OpenMP et le reranker initial. Les temps incluent le chargement des modèles.
+
+| Essai unique | Observation |
+|---|---|
+| Question texte sur P-001 | Zone-00, P-001.pdf page 1 en 153,99 s |
+| Brouillon, deux approbations, consultation | un ticket ouvert dans la base temporaire |
+| Même question et image P-001-demo.png | Zone-00, P-001.pdf page 1 en 419,31 s |
+
+La référence était déjà dans la question. Ce test confirme le fonctionnement du parcours avec image jointe. Il ne mesure pas la capacité à identifier une machine à partir de la photo seule. Le modèle a ajouté des réserves superflues dans les champs de clarification. Prévoir le mode local pour une démonstration courte.
+
+Neuf tests automatisés réussis. Le profil Docker local a retourné Zone-00 et P-001.pdf sur /ask. Le service Web a répondu ok sur /_stcore/health. Les deux services ont été arrêtés après vérification pour libérer les ports. La génération a été testée avec FastAPI sur Windows et Ollama dans Docker. Le profil Docker complet CPU reste à valider.
